@@ -1,0 +1,207 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/BugBuster3000/sametlibs/refs/heads/main/Farcal/Source"))()
+
+Library:KeySystem({
+    Name = "Key System",
+    Key = "farcal", -- test key
+    DiscordLink = "https://discord.gg/farcal",
+    GetKeyLink = "https://example.com/get-key",
+    TutorialLink = "https://youtu.be/dQw4w9WgXcQ",
+})
+
+local Window = Library:Window({
+    Name = "Farcal",
+    Version = "1.0",
+})
+
+local Watermark = Library:Watermark({
+    Name = "Farcal",
+    Window = Window,
+})
+
+local Aimbot = Window:Page({ Name = "Aimbot" })
+local Visuals = Window:Page({ Name = "Visuals" })
+local Player = Window:Page({ Name = "Player" })
+local World = Window:Page({ Name = "World" })
+local Lighting = Window:Page({ Name = "Lighting" })
+
+local ImageWindow = Library:Image({
+    Name = "Image",
+    Icon = "idk asset here",
+})
+
+local VideoWindow = Library:Video({
+    Name = "Video",
+    Asset = "idk asset here"
+})
+
+local ViewportPart = Instance.new("Part")
+ViewportPart.Name = "PreviewPart"
+ViewportPart.Size = Vector3.new(2, 2, 2)
+ViewportPart.Color = Library.Theme.Accent
+ViewportPart.Material = Enum.Material.SmoothPlastic
+ViewportPart.Anchored = true
+
+local ViewportWindow = Library:Viewport({
+    Name = "Model",
+    Part = ViewportPart,
+})
+
+do -- Aimbot
+    local GeneralSection = Aimbot:Section({Name = "General", Side = 1}) -- side variable is required, its just there incase you want to add more columns
+
+    local Module = GeneralSection:Module({
+        Name = "Aimbot",
+        Description = "Enable aim assistance asdasdasdasdsa",
+        Default = false,
+        Callback = function(Value) print(Value) end,
+    })
+
+    Module:Toggle({
+        Name = "Silent Aim",
+        Description = "Aim sajdasjdsajdsajkdsajdjsadjsajdsa camera",
+        Default = false,
+        Callback = function(Value) end,
+    })
+
+    Module:Checkbox({
+        Name = "Team Check",
+        Description = "same as toggle but different appearance",
+        Default = false,
+        Callback = function(Value)
+            print("Team Check:", Value)
+        end,
+    })
+
+    Module:Button({
+        Name = "Button",
+        Callback = function() print("action here") end
+    })
+
+    Module:Button({
+        Name = "Show Notification",
+        Callback = function()
+            Library:Notify({
+                Title = "Warning!",
+                Description = "This game is currently not in our games list. You can check back after a future update.",
+                Buttons = {
+                    {
+                        Name = "Okay!",
+                        Callback = function()
+                            print("okay")
+                        end,
+                    },
+                    {
+                        Name = "Exit",
+                        TextColor = Color3.fromRGB(216, 19, 29),
+                        Callback = function()
+                            print("exit")
+                        end,
+                    },
+                    {
+                        Name = "Load anyway",
+                        TextColor = Color3.fromRGB(216, 19, 29),
+                        Callback = function()
+                            print("load anyway")
+                        end,
+                    },
+                },
+            })
+        end,
+    })
+
+    Module:Slider({
+        Name = "FOV",
+        Description = "whatever bro this is a description you know it",
+        Min = 10,
+        Max = 120,
+        Default = 90,
+        Decimals = 1,
+        Suffix = "Â°",
+        Callback = function(Value) print("FOV:", Value) end,
+    })
+
+    Module:Dropdown({
+        Name = "Dropdown",
+        Description = "booty cheeks",
+        Items = {"Option 1", "Option 2", "Option 3", "Option 4", "Option 5"},
+        Default = "Option 1",
+        Multi = false,
+        Callback = function(Value) print("Selected option:", Value) end,
+    })
+
+    Module:Label({
+        Name = "ledora",
+        Description = "he a pimp"
+    }):Colorpicker({
+        Name = "ass",
+        Flag = "ass",
+        Default = Library.Theme.Accent,
+        Callback = function(Value)
+            print(Value)
+        end
+    })
+
+    Module:Label({
+        Name = "Aim Key",
+        Description = "key used to activate aimbot"
+    }):Keybind({
+        Name = "AimKey",
+        Flag = "AimKey",
+        Default = Enum.KeyCode.E,
+        Callback = function(Toggled)
+            print(Toggled)
+        end
+    })
+
+    Module:Textbox({
+        Name = "Name",
+        Description = "Name",
+        Flag = "Name",
+        Default = "Farcal",
+        Numeric = false,
+        Finished = false,
+        Callback = function(Value)
+            print("Name:", Value)
+        end
+    })
+
+    Module:Divider()
+
+    Module:Checkbox({
+        Name = "Join Notifier",
+        Description = "show player joins on the watermark",
+        Default = false,
+        Callback = function(Value)
+            Watermark:SetJoinNotifier(Value)
+        end,
+    })
+
+    Module:Toggle({
+        Name = "Show Image",
+        Description = "toggle the image window",
+        Default = false,
+        Callback = function(Value)
+            ImageWindow:SetOpen(Value)
+        end,
+    })
+
+    Module:Toggle({
+        Name = "Show Video",
+        Description = "toggle the video window",
+        Default = false,
+        Callback = function(Value)
+            VideoWindow:SetOpen(Value)
+        end,
+    })
+
+    Module:Toggle({
+        Name = "Show Viewport",
+        Description = "toggle the viewport window",
+        Default = false,
+        Callback = function(Value)
+            ViewportWindow:SetOpen(Value)
+        end,
+    })
+end
+
+Library:Init()
