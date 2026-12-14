@@ -1,4 +1,4 @@
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/sametexe001/sametlibs/refs/heads/main/Stellar/Library.lua"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/BugBuster3000/sametlibs/refs/heads/main/Stellar/Library.lua"))()
 
 local Window = Library:Window({Name = "Window", SubName = "SubWindow", Logo = "rbxassetid://81441172534384"})
 local Watermark = Library:Watermark("This is a watermark", "rbxassetid://81441172534384")
