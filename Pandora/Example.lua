@@ -1,4 +1,4 @@
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/sametexe001/sametlibs/refs/heads/main/Pandora/Library.lua"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/BugBuster3000/sametlibs/refs/heads/main/Pandora/Library.lua"))()
 
 local Window = Library:Window({
     Logo = "rbxassetid://124454910007637",
