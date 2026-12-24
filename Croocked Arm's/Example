@@ -1,0 +1,175 @@
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/BugBuster3000/sametlibs/refs/heads/main/Croocked%20Arm's/Source"))()
+
+local Window = Library:Window({
+    Name = "Croocked Arm's",
+    TimeRemaining = "Lifetime"
+})
+
+local KeyList = Library:KeybindList({ Name = "Binds" })
+
+local Watermark = Library:Watermark({ Name = "Base Rewrite", Icon = "rbxassetid://79405219388592" })
+
+Library:Notify("Loaded — press X to show/hide the menu", 5, Color3.fromRGB(0, 177, 162))
+
+local Main = Window:Page({ Name = "Main", Icon = "rbxassetid://79405219388592", Text = "Test" })
+
+local Combat = Main:SubPage({ Name = "Combat" })
+
+local Aim = Combat:Section({ Name = "Aimbot", Side = 1 })
+local AimSettings = Combat:Section({ Name = "Aimbot Settings", Side = 2 })
+
+local Utility = Main:SubPage({ Name = "Utility", OneColumn = true, LastTab = true })
+
+local Misc = Utility:Section({ Name = "Utility" })
+
+local AimbotToggle = Aim:Toggle({
+    Name = "Aimbot",
+    Flag = "Aimbot",
+    Default = false,
+    Tooltip = "Locks your crosshair onto the nearest target",
+    Callback = function(Value)
+        print(("[Aimbot] enabled: %s (Library.Flags.Aimbot = %s)")
+            :format(tostring(Value), tostring(Library.Flags["Aimbot"])))
+    end
+})
+
+AimbotToggle:Keybind({
+    Flag = "AimbotBind",
+    Default = Enum.KeyCode.E,
+    Mode = "Hold",                        -- "Toggle" | "Hold" | "Always"
+    Callback = function(Toggled)
+        print("[Aimbot] holding:", Toggled)
+    end
+})
+
+AimbotToggle:Colorpicker({
+    Flag = "AimbotColor",
+    Default = Color3.fromRGB(0, 177, 162),
+    Alpha = 0.5,
+    Callback = function(Color, Alpha)
+        print("[Aimbot] color:", Color, "alpha:", Alpha)
+    end
+})
+
+Aim:Slider({
+    Name = "FOV",
+    Flag = "AimbotFOV",
+    Min = 30,
+    Max = 350,
+    Default = 90,
+    Decimals = 1,                         -- whole-number steps
+    Suffix = "°",
+    Tooltip = "How close a target must be before it locks on",
+    Callback = function(Value)
+        print("[Aimbot] fov:", Value)
+    end
+})
+
+Aim:Dropdown({
+    Name = "Hitboxes",
+    Flag = "AimbotHitboxes",
+    Items = { "Head", "Torso", "Arms", "Legs" },
+    Default = { "Head" },                 -- table Default + Multi = true
+    Multi = true,
+    SearchBarEnabled = true,
+    Tooltip = "Which body parts count as a hit",
+    Callback = function(Value)             -- Value is a table when Multi
+        print("[Aimbot] hitboxes:", table.concat(Value, ", "))
+    end
+})
+
+local WallCheckToggle = AimSettings:Toggle({
+    Name = "Wall Check",
+    Flag = "AimbotWallCheck",
+    Default = true,
+    Callback = function(Value)
+        print("[Aimbot] wall check:", Value)
+    end
+})
+
+local AimbotPopup = WallCheckToggle:Settings(170)
+
+AimSettings:Toggle({
+    Parent = AimbotPopup.Items["Content"],
+    Name = "Prediction",
+    Flag = "AimbotPrediction",
+    Default = false,
+    Callback = function(Value)
+        print("[Aimbot] prediction:", Value)
+    end
+})
+
+AimSettings:Slider({
+    Parent = AimbotPopup.Items["Content"],
+    Name = "Smoothing",
+    Flag = "AimbotSmoothing",
+    Min = 0,
+    Max = 1,
+    Default = 0.4,
+    Decimals = 0.1,                       -- tenth steps (0.0 – 1.0)
+    Callback = function(Value)
+        print("[Aimbot] smoothing:", Value)
+    end
+})
+
+local PlayersLabel = AimSettings:Label({ Name = "Players: 0" })
+
+Misc:Textbox({
+    Name = "Delay",
+    Flag = "Delay",
+    Default = "0.05",
+    Placeholder = "seconds between shots",
+    Numeric = true,                       -- numbers only
+    Finished = true,                      -- callback fires on Enter, not per keystroke
+    Callback = function(Value)
+        print("[Utility] delay:", Value)
+    end
+})
+
+Misc:Label({ Name = "Box Color" }):Colorpicker({
+    Flag = "BoxColor",
+    Default = Color3.fromRGB(255, 255, 255),
+    Callback = function(Color, Alpha)
+        print("[Utility] box color:", Color, "alpha:", Alpha)
+    end
+})
+
+Misc:Label({
+    Name = "Test Bind",
+    Tooltip = "Mode 'Always' — fires on press AND release"
+}):Keybind({
+    Flag = "AlwaysBind",
+    Default = Enum.KeyCode.T,
+    Mode = "Always",
+    Callback = function(Toggled)
+        print("[Utility] always bind fired:", Toggled)
+    end
+})
+
+local OverlaysToggle = Misc:Toggle({
+    Name = "Overlays",
+    Flag = "Overlays",
+    Default = true,
+    Callback = function(Value)
+        Watermark:SetVisibility(Value)
+        KeyList:SetVisibility(Value)
+    end
+})
+
+OverlaysToggle:Keybind({
+    Flag = "OverlaysBind",
+    Default = Enum.KeyCode.B,
+    Mode = "Toggle",
+    Callback = function(Toggled)
+        print("[Utility] overlays bind state:", Toggled)
+    end
+})
+
+Misc:Button({
+    Name = "Unload",
+    Callback = function()
+    end
+})
+
+Window:Init()
